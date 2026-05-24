@@ -1,0 +1,7 @@
+{
+  "session_id": "9ff8d5dd-f2b2-460f-b33b-b9dd680d4d5c",
+  "transcript_path": "/Users/example/.claude/projects/demo/transcript.jsonl",
+  "cwd": "/Users/example/Work/demo",
+  "hook_event_name": "SessionEnd",
+  "reason": "prompt_input_exit"
+}

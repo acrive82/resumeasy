@@ -26,9 +26,9 @@ Single-project Claude Code plugin at repository root: `.claude-plugin/`, `hooks/
 
 **Purpose**: Plugin skeleton and project hygiene
 
-- [ ] T001 Create plugin directory structure at repo root: `.claude-plugin/`, `hooks/`, `scripts/`, `tests/fixtures/`
-- [ ] T002 Create plugin manifest `.claude-plugin/plugin.json` with `name` (kebab-case), `version`, and `description`
-- [ ] T003 [P] Add `resume_last_session.sh` to `.gitignore` so the generated artifact is never committed
+- [X] T001 Create plugin directory structure at repo root: `.claude-plugin/`, `hooks/`, `scripts/`, `tests/fixtures/`
+- [X] T002 Create plugin manifest `.claude-plugin/plugin.json` with `name` (kebab-case), `version`, and `description`
+- [X] T003 [P] Add `resume_last_session.sh` to `.gitignore` so the generated artifact is never committed
 
 ---
 
@@ -38,8 +38,8 @@ Single-project Claude Code plugin at repository root: `.claude-plugin/`, `hooks/
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Register the `SessionEnd` hook in `hooks/hooks.json` with a `command` entry pointing at `${CLAUDE_PLUGIN_ROOT}/scripts/generate-resume.sh` (matcher `""`, timeout `10`), per `contracts/session-end-hook-input.md`
-- [ ] T005 Create executable `scripts/generate-resume.sh` (shebang `#!/bin/sh`, `set -eu`, `chmod 0755`) that reads the full stdin payload into a variable — no parsing logic yet
+- [X] T004 Register the `SessionEnd` hook in `hooks/hooks.json` with a `command` entry pointing at `${CLAUDE_PLUGIN_ROOT}/scripts/generate-resume.sh` (matcher `""`, timeout `10`), per `contracts/session-end-hook-input.md`
+- [X] T005 Create executable `scripts/generate-resume.sh` (shebang `#!/bin/sh`, `set -eu`, `chmod 0755`) that reads the full stdin payload into a variable — no parsing logic yet
 
 **Checkpoint**: Hook fires on session end and runs the script; ready for story implementation
 
@@ -55,15 +55,15 @@ Single-project Claude Code plugin at repository root: `.claude-plugin/`, `hooks/
 
 > Write these FIRST and ensure they FAIL before implementation
 
-- [ ] T006 [P] [US1] Create sample SessionEnd payload `tests/fixtures/session-end-input.json` with `session_id`, `cwd`, `transcript_path`, `hook_event_name`
-- [ ] T007 [US1] In `tests/generate-resume.test.sh`, add a test that pipes the fixture into `scripts/generate-resume.sh` and asserts the generated script exists, is executable, and contains `claude --resume '<session_id>'`
+- [X] T006 [P] [US1] Create sample SessionEnd payload `tests/fixtures/session-end-input.json` with `session_id`, `cwd`, `transcript_path`, `hook_event_name`
+- [X] T007 [US1] In `tests/generate-resume.test.sh`, add a test that pipes the fixture into `scripts/generate-resume.sh` and asserts the generated script exists, is executable, and contains `claude --resume '<session_id>'`
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] In `scripts/generate-resume.sh`, extract `session_id` and `cwd` from the stdin JSON using POSIX `grep -oE`/`sed` (per research.md Decision 3)
-- [ ] T009 [US1] In `scripts/generate-resume.sh`, validate `session_id` against `^[A-Fa-f0-9-]+$`; if missing/invalid, write no file and exit 0 (FR-008, FR-009)
-- [ ] T010 [US1] In `scripts/generate-resume.sh`, resolve the target dir from `cwd` (fall back to current working dir if empty) and write `resume_last_session.sh` there with a readable comment header and the single-quoted `claude --resume '<session_id>'` command (FR-002, FR-004, FR-009)
-- [ ] T011 [US1] In `scripts/generate-resume.sh`, `chmod 0755` the generated script so it is directly executable (FR-003)
+- [X] T008 [US1] In `scripts/generate-resume.sh`, extract `session_id` and `cwd` from the stdin JSON using POSIX `grep -oE`/`sed` (per research.md Decision 3)
+- [X] T009 [US1] In `scripts/generate-resume.sh`, validate `session_id` against `^[A-Fa-f0-9-]+$`; if missing/invalid, write no file and exit 0 (FR-008, FR-009)
+- [X] T010 [US1] In `scripts/generate-resume.sh`, resolve the target dir from `cwd` (fall back to current working dir if empty) and write `resume_last_session.sh` there with a readable comment header and the single-quoted `claude --resume '<session_id>'` command (FR-002, FR-004, FR-009)
+- [X] T011 [US1] In `scripts/generate-resume.sh`, `chmod 0755` the generated script so it is directly executable (FR-003)
 
 **Checkpoint**: US1 fully functional — ending a session produces a runnable resume script (MVP)
 
@@ -77,13 +77,13 @@ Single-project Claude Code plugin at repository root: `.claude-plugin/`, `hooks/
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T012 [US2] In `tests/generate-resume.test.sh`, add a test that runs the generated script with `claude` stubbed to exit 0 (via PATH shim) and asserts the script deletes itself
-- [ ] T013 [US2] In `tests/generate-resume.test.sh`, add a test that invokes the hook twice with different `session_id` values and asserts a single `resume_last_session.sh` references the newest id
+- [X] T012 [US2] In `tests/generate-resume.test.sh`, add a test that runs the generated script with `claude` stubbed to exit 0 (via PATH shim) and asserts the script deletes itself
+- [X] T013 [US2] In `tests/generate-resume.test.sh`, add a test that invokes the hook twice with different `session_id` values and asserts a single `resume_last_session.sh` references the newest id
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] In the generated-script body emitted by `scripts/generate-resume.sh`, add `rm -- "$0"` after the resume command when it exits 0 (FR-005)
-- [ ] T015 [US2] In `scripts/generate-resume.sh`, ensure the write overwrites any existing `resume_last_session.sh` (single artifact, newest session) (FR-007, FR-010)
+- [X] T014 [US2] In the generated-script body emitted by `scripts/generate-resume.sh`, add `rm -- "$0"` after the resume command when it exits 0 (FR-005)
+- [X] T015 [US2] In `scripts/generate-resume.sh`, ensure the write overwrites any existing `resume_last_session.sh` (single artifact, newest session) (FR-007, FR-010)
 
 **Checkpoint**: US1 + US2 both work — no stale scripts, exactly one up-to-date artifact
 
@@ -97,11 +97,11 @@ Single-project Claude Code plugin at repository root: `.claude-plugin/`, `hooks/
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T016 [US3] In `tests/generate-resume.test.sh`, add a test that runs the generated script with `claude` stubbed to exit non-zero and asserts the script remains on disk and exits with the same non-zero code
+- [X] T016 [US3] In `tests/generate-resume.test.sh`, add a test that runs the generated script with `claude` stubbed to exit non-zero and asserts the script remains on disk and exits with the same non-zero code
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] In the generated-script body emitted by `scripts/generate-resume.sh`, branch on the resume exit code: on non-zero, print an error to stderr and `exit` with that code WITHOUT deleting the script (FR-006)
+- [X] T017 [US3] In the generated-script body emitted by `scripts/generate-resume.sh`, branch on the resume exit code: on non-zero, print an error to stderr and `exit` with that code WITHOUT deleting the script (FR-006)
 
 **Checkpoint**: All three stories independently functional
 
@@ -109,9 +109,9 @@ Single-project Claude Code plugin at repository root: `.claude-plugin/`, `hooks/
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T018 [P] Write `README.md` covering install/use, mirroring `specs/001-resume-script-generator/quickstart.md`
-- [ ] T019 [P] Run `shellcheck` on `scripts/generate-resume.sh` and `tests/generate-resume.test.sh`; fix findings (Constitution IV)
-- [ ] T020 Run the full `tests/generate-resume.test.sh` suite and the `quickstart.md` manual walkthrough; confirm SC-001…SC-005
+- [X] T018 [P] Write `README.md` covering install/use, mirroring `specs/001-resume-script-generator/quickstart.md`
+- [X] T019 [P] Run `shellcheck` on `scripts/generate-resume.sh` and `tests/generate-resume.test.sh`; fix findings (Constitution IV)
+- [X] T020 Run the full `tests/generate-resume.test.sh` suite and the `quickstart.md` manual walkthrough; confirm SC-001…SC-005
 
 ---
 

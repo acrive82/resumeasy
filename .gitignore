@@ -1,0 +1,7 @@
+# Generated at session end by the resumeasy plugin — never commit it.
+resume_last_session.sh
+
+# Universal noise
+.DS_Store
+*.tmp
+*.swp
