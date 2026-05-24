@@ -1,13 +1,57 @@
-# resumeasy
+# 🪄 resumeasy
 
-A tiny Claude Code plugin. When a session ends, it drops a `resume_last_session.sh`
-into your working directory. Run it to jump straight back into your last session —
-it deletes itself once the resume succeeds.
+> Close Claude Code. Reopen it exactly where you left off. One command. Zero memory required.
 
-## How it works
+You know the drill: you end a Claude Code session, come back later, and... what was that
+`--resume` id again? **resumeasy** kills that friction. Every time a session ends, it drops a
+ready-to-run `resume_last_session.sh` right in your working directory. Run it, you're back in.
+And then — *poof* — the script deletes itself so nothing stale ever lingers.
 
-The plugin registers a `SessionEnd` hook. On session end the hook reads the session
-payload, takes the `session_id`, and writes a small, readable script:
+```text
+   end session  ─────▶  resume_last_session.sh appears
+        ▲                          │
+        │                      ./resume_last_session.sh
+        │                          ▼
+        └────────────────  back in your session  ──▶  script self-destructs 💨
+```
+
+## ✨ Why you'll like it
+
+- **One command, no copy-paste.** Never hunt for a session id again.
+- **Self-cleaning.** The script removes itself after a successful resume — no graveyard of stale `.sh` files.
+- **Always current.** Each session end overwrites it, so it always points at your *latest* session.
+- **Safe by design.** If the resume fails, the script stays put for a retry. The session id is validated and quoted, so it can't break (or hijack) the command.
+- **Zero dependencies.** Pure POSIX shell. No `jq`, no runtime, no nonsense.
+- **Tiny & readable.** `cat` it before you run it — it does exactly what it says.
+
+## 🚀 Install
+
+Try it for a single session:
+
+```sh
+claude --plugin-dir /path/to/resumeasy
+```
+
+Or wire it up permanently via a marketplace and:
+
+```sh
+claude plugin install resumeasy@<your-marketplace>
+```
+
+> Under the hood it's a [Claude Code plugin](https://code.claude.com/docs/en/plugins.md) that
+> registers a `SessionEnd` hook — nothing more.
+
+## 🎬 Use it
+
+1. Work in Claude Code as usual.
+2. Quit the session.
+3. There it is:
+   ```sh
+   cat resume_last_session.sh   # peek — see the exact command
+   ./resume_last_session.sh     # resume, then it cleans up after itself
+   ```
+
+A generated script looks like this:
 
 ```sh
 #!/bin/sh
@@ -25,14 +69,16 @@ else
 fi
 ```
 
-- **One file, always current** — each session end overwrites the script with the latest session.
-- **Self-cleaning** — after a successful resume the script removes itself, so no stale pointer lingers.
-- **Safe on failure** — if the resume fails, the script stays put so you can retry.
-- **No dependencies** — pure POSIX shell; the session id is validated before being embedded.
+## 🧪 Tests
 
-## Install (local development)
+```sh
+sh tests/generate-resume.test.sh
+```
 
-This repo is laid out as a Claude Code plugin:
+Covers generation, the no-script-for-invalid-id guard, self-delete on success, overwrite with the
+newest id, and keep-on-failure with the right exit code.
+
+## 🛠️ How it's built
 
 ```text
 .claude-plugin/plugin.json   # manifest
@@ -40,27 +86,9 @@ hooks/hooks.json             # registers the SessionEnd hook
 scripts/generate-resume.sh   # the hook itself
 ```
 
-Add it to Claude Code via your plugin marketplace or local plugin path
-(see https://code.claude.com/docs/en/plugins.md), then confirm the `SessionEnd`
-hook is registered.
+Designed and built spec-first — the full spec, plan, and tasks live under
+[`specs/`](specs/001-resume-script-generator/).
 
-## Use it
+## 📄 License
 
-1. Work in a Claude Code session.
-2. Quit/exit the session.
-3. A `resume_last_session.sh` is now in your working directory:
-   ```sh
-   cat resume_last_session.sh   # see exactly what it will run
-   ./resume_last_session.sh     # resume
-   ```
-4. After the resumed session ends successfully, the file is gone. If the resume
-   failed, the file stays for a retry.
-
-## Tests
-
-```sh
-sh tests/generate-resume.test.sh
-```
-
-Covers: script generation, no-script for invalid/missing id, self-delete on success,
-overwrite with newest id, and keep-on-failure with the correct exit code.
+MIT
