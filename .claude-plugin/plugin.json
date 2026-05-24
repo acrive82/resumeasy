@@ -1,6 +1,6 @@
 {
   "name": "resumeasy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "On session end, generates a self-destructing resume_last_session.sh that resumes the last Claude Code session.",
   "author": {
     "name": "Luigi Candita"

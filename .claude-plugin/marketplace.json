@@ -1,0 +1,16 @@
+{
+  "name": "resumeasy",
+  "metadata": {
+    "description": "resumeasy — reopen Claude Code exactly where you left off, via a self-destructing resume script."
+  },
+  "owner": {
+    "name": "Luigi Candita"
+  },
+  "plugins": [
+    {
+      "name": "resumeasy",
+      "source": "./",
+      "description": "On session end, generates a self-destructing resume_last_session.sh that resumes the last Claude Code session."
+    }
+  ]
+}

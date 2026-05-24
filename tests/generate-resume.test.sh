@@ -18,6 +18,32 @@ payload() {
   printf '{"session_id":"%s","cwd":"%s","transcript_path":"/tmp/t.jsonl","hook_event_name":"SessionEnd"}' "$1" "$2"
 }
 
+# --- US1: generated script carries a readable context header (FR-001..FR-006) ---
+test_context_header() {
+  dir=$(mktemp -d)
+  tp="$ROOT/tests/fixtures/transcript-sample.jsonl"
+  printf '{"session_id":"abc123","cwd":"%s","transcript_path":"%s"}' "$dir" "$tp" | sh "$HOOK"
+  script="$dir/resume_last_session.sh"
+  grep -q "^# Generated" "$script" || fail "header: missing Generated line"
+  if command -v jq >/dev/null 2>&1; then
+    grep -q "wire up the billing webhook" "$script" || fail "header: missing last-prompt line (jq present)"
+  fi
+  sh -n "$script" || fail "header: generated script has invalid syntax"
+  rm -rf "$dir"
+  pass "context header (Generated + last-prompt) present, script valid"
+}
+
+# --- US1: branch line is omitted gracefully when the dir is not a git repo ---
+test_header_no_branch_outside_git() {
+  dir=$(mktemp -d)   # mktemp dirs are not git repos
+  payload "abc123" "$dir" | sh "$HOOK"
+  script="$dir/resume_last_session.sh"
+  grep -q "^# Git branch" "$script" && fail "header: branch line present in non-git dir"
+  sh -n "$script" || fail "header: script invalid without branch line"
+  rm -rf "$dir"
+  pass "branch line omitted (no error) outside a git repo"
+}
+
 # Write a `claude` stub on PATH that exits with a given code.
 with_claude_stub() {
   cat > "$2/claude" <<STUB
@@ -88,6 +114,8 @@ test_us3_failure_keeps_script() {
 
 test_us1_generated
 test_us1_no_script_for_bad_id
+test_context_header
+test_header_no_branch_outside_git
 test_us2_self_delete
 test_us2_overwrite
 test_us3_failure_keeps_script

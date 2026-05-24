@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shell-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Show tool versions
+        run: |
+          sh --version 2>/dev/null || true
+          git --version
+          jq --version
+
+      - name: Run test suite
+        run: sh tests/generate-resume.test.sh

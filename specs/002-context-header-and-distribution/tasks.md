@@ -27,8 +27,8 @@ Single-project Claude Code plugin at repo root: `.claude-plugin/`, `hooks/`, `sc
 
 **Purpose**: Test fixtures and asset location needed by the stories
 
-- [ ] T001 [P] Create `tests/fixtures/transcript-sample.jsonl` containing a `user` line and a `last-prompt` line (`{"type":"last-prompt","lastPrompt":"<sample>","sessionId":"..."}`) per data-model.md
-- [ ] T002 [P] Create the `assets/` directory for the demo asset
+- [X] T001 [P] Create `tests/fixtures/transcript-sample.jsonl` containing a `user` line and a `last-prompt` line (`{"type":"last-prompt","lastPrompt":"<sample>","sessionId":"..."}`) per data-model.md
+- [X] T002 [P] Create the `assets/` directory for the demo asset
 
 ---
 
@@ -54,16 +54,16 @@ non-repo dir, and passes `sh -n` in all cases.
 
 > Write/extend tests FIRST; ensure the new ones fail before implementing.
 
-- [ ] T003 [US1] In `tests/generate-resume.test.sh`, add a context-header test: build a payload whose `transcript_path` points at `tests/fixtures/transcript-sample.jsonl`, run the hook, assert the generated script contains `# Generated`, contains the sample prompt text **when `jq` is available**, and passes `sh -n`
-- [ ] T004 [US1] In `tests/generate-resume.test.sh`, add a non-git-dir assertion: generated script has no `# Git branch` line yet still passes `sh -n` (graceful omission)
+- [X] T003 [US1] In `tests/generate-resume.test.sh`, add a context-header test: build a payload whose `transcript_path` points at `tests/fixtures/transcript-sample.jsonl`, run the hook, assert the generated script contains `# Generated`, contains the sample prompt text **when `jq` is available**, and passes `sh -n`
+- [X] T004 [US1] In `tests/generate-resume.test.sh`, add a non-git-dir assertion: generated script has no `# Git branch` line yet still passes `sh -n` (graceful omission)
 
 ### Implementation for User Story 1
 
-- [ ] T005 [US1] In `scripts/generate-resume.sh`, extract `transcript_path` from the stdin payload (reuse `json_string_field`)
-- [ ] T006 [US1] In `scripts/generate-resume.sh`, gather best-effort context: `generated_at` via `date`; `branch` via `git -C "$target_dir" rev-parse --abbrev-ref HEAD` (empty if not a repo); `last_prompt` via `jq` over the transcript's last `last-prompt` entry (empty if no jq/entry)
-- [ ] T007 [US1] In `scripts/generate-resume.sh`, add a `sanitize()` that collapses CR/LF/TAB to spaces and truncates to ~100 chars; apply to `branch` and `last_prompt` (FR-005)
-- [ ] T008 [US1] In `scripts/generate-resume.sh`, rebuild the file emission: dynamic lines (shebang, comments, conditional `# Generated`/`# Git branch`/`# Last prompt`, `session_id='...'`) via `printf` arguments; the static resume/self-delete body via a `<<'BODY'` quoted heredoc — guarding against `set -e` on the conditional `printf` lines with `if ...; then ...; fi` (FR-001..FR-006)
-- [ ] T009 [US1] Run `tests/generate-resume.test.sh` and `sh -n` on a generated sample; confirm all v0.1 tests still pass and the header tests pass (FR-007)
+- [X] T005 [US1] In `scripts/generate-resume.sh`, extract `transcript_path` from the stdin payload (reuse `json_string_field`)
+- [X] T006 [US1] In `scripts/generate-resume.sh`, gather best-effort context: `generated_at` via `date`; `branch` via `git -C "$target_dir" rev-parse --abbrev-ref HEAD` (empty if not a repo); `last_prompt` via `jq` over the transcript's last `last-prompt` entry (empty if no jq/entry)
+- [X] T007 [US1] In `scripts/generate-resume.sh`, add a `sanitize()` that collapses CR/LF/TAB to spaces and truncates to ~100 chars; apply to `branch` and `last_prompt` (FR-005)
+- [X] T008 [US1] In `scripts/generate-resume.sh`, rebuild the file emission: dynamic lines (shebang, comments, conditional `# Generated`/`# Git branch`/`# Last prompt`, `session_id='...'`) via `printf` arguments; the static resume/self-delete body via a `<<'BODY'` quoted heredoc — guarding against `set -e` on the conditional `printf` lines with `if ...; then ...; fi` (FR-001..FR-006)
+- [X] T009 [US1] Run `tests/generate-resume.test.sh` and `sh -n` on a generated sample; confirm all v0.1 tests still pass and the header tests pass (FR-007)
 
 **Checkpoint**: US1 done — generated script has a safe, readable header; no v0.1 regression.
 
@@ -78,9 +78,9 @@ the public repo and a session end then generates the script with no absolute pat
 
 ### Implementation for User Story 2
 
-- [ ] T010 [US2] Create `.claude-plugin/marketplace.json` with `name: resumeasy`, `owner.name`, and a `plugins[0]` entry `{name: resumeasy, source: "./", description: ...}` per contracts/marketplace.md
-- [ ] T011 [US2] Run `claude plugin validate .`; fix any schema/cross-check issues until it passes (FR-010)
-- [ ] T012 [US2] Verify the plugin loads from the repo as a package: `claude --plugin-dir .` in a temp dir, end a headless session, assert `resume_last_session.sh` is generated with no absolute path involved (FR-009)
+- [X] T010 [US2] Create `.claude-plugin/marketplace.json` with `name: resumeasy`, `owner.name`, and a `plugins[0]` entry `{name: resumeasy, source: "./", description: ...}` per contracts/marketplace.md
+- [X] T011 [US2] Run `claude plugin validate .`; fix any schema/cross-check issues until it passes (FR-010)
+- [X] T012 [US2] Verify the plugin loads from the repo as a package: `claude --plugin-dir .` in a temp dir, end a headless session, assert `resume_last_session.sh` is generated with no absolute path involved (FR-009)
 
 **Checkpoint**: US2 done — installable, validated, path-independent.
 
@@ -95,9 +95,9 @@ renders badges and the demo.
 
 ### Implementation for User Story 3
 
-- [ ] T013 [P] [US3] Create `.github/workflows/test.yml`: on `push` and `pull_request`, `ubuntu-latest`, run `sh tests/generate-resume.test.sh` (FR-012)
-- [ ] T014 [P] [US3] Create `assets/demo.svg`: a self-contained animated SVG of the flow (session ends → script appears → run → self-destructs) (FR-014)
-- [ ] T015 [US3] Update `README.md`: add CI/license/version badges at the top, embed `assets/demo.svg`, and add the marketplace install section from contracts/marketplace.md (FR-013, FR-011)
+- [X] T013 [P] [US3] Create `.github/workflows/test.yml`: on `push` and `pull_request`, `ubuntu-latest`, run `sh tests/generate-resume.test.sh` (FR-012)
+- [X] T014 [P] [US3] Create `assets/demo.svg`: a self-contained animated SVG of the flow (session ends → script appears → run → self-destructs) (FR-014)
+- [X] T015 [US3] Update `README.md`: add CI/license/version badges at the top, embed `assets/demo.svg`, and add the marketplace install section from contracts/marketplace.md (FR-013, FR-011)
 
 **Checkpoint**: US3 done — green CI badge, visible demo, install docs.
 
@@ -105,9 +105,9 @@ renders badges and the demo.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T016 Sync docs: bump `.claude-plugin/plugin.json` version to `0.2.0`; update `specs/.../quickstart.md` references if needed
-- [ ] T017 Run `sh -n` / `shellcheck` (if available) on `scripts/generate-resume.sh` and `tests/generate-resume.test.sh`; full suite green
-- [ ] T018 Tag and release `v0.2.0` after merge; confirm CI badge is green on the default branch
+- [X] T016 Sync docs: bump `.claude-plugin/plugin.json` version to `0.2.0`; update `specs/.../quickstart.md` references if needed
+- [X] T017 Run `sh -n` / `shellcheck` (if available) on `scripts/generate-resume.sh` and `tests/generate-resume.test.sh`; full suite green
+- [X] T018 Tag and release `v0.2.0` after merge; confirm CI badge is green on the default branch
 
 ---
 

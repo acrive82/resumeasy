@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+  <!-- terminal window -->
+  <rect x="8" y="8" width="744" height="324" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <rect x="8" y="8" width="744" height="36" rx="12" fill="#161b22"/>
+  <rect x="8" y="32" width="744" height="12" fill="#161b22"/>
+  <circle cx="32" cy="26" r="6" fill="#ff5f56"/>
+  <circle cx="54" cy="26" r="6" fill="#ffbd2e"/>
+  <circle cx="76" cy="26" r="6" fill="#27c93f"/>
+  <text x="380" y="31" fill="#8b949e" font-size="13" text-anchor="middle">resumeasy — demo</text>
+
+  <!-- a shared 9s loop; each line fades in at its moment and resets at the end -->
+  <g fill="#c9d1d9">
+    <text x="28" y="86">
+      <tspan fill="#8b949e"># you just exited a Claude Code session…</tspan>
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.02;0.05;0.95;1" dur="9s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="28" y="124">
+      <tspan fill="#27c93f">$</tspan> ls
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.14;0.17;0.95;1" dur="9s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="28" y="156" fill="#58a6ff">
+      resume_last_session.sh
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.22;0.25;0.95;1" dur="9s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="28" y="194">
+      <tspan fill="#27c93f">$</tspan> ./resume_last_session.sh
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.38;0.41;0.95;1" dur="9s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="28" y="226" fill="#d29922">
+      ↻ resuming session 9ff8d5dd-f2b2-460f-b33b-b9dd680d4d5c …
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.50;0.53;0.95;1" dur="9s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="28" y="264" fill="#3fb950">
+      ✓ back in your session
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.64;0.67;0.95;1" dur="9s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="28" y="296" fill="#8b949e">
+      … and the script deleted itself. 💨
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.78;0.81;0.95;1" dur="9s" repeatCount="indefinite"/>
+    </text>
+
+    <!-- blinking cursor -->
+    <rect x="28" y="312" width="10" height="3" fill="#c9d1d9">
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
